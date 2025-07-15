@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.3'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.scuti'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot вэб API
+    implementation("org.springframework.boot:spring-boot-starter-web")
+
+    // PostgreSQL JDBC driver
+    implementation('org.postgresql:postgresql:42.7.7')
+
+    // Spring Data JPA (Entity, Repository, ORM)
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+
+    // Validation (DTO дээр @Valid гэх мэт)
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+
+    // Lombok (код богиносгоно: @Getter, @Setter, @Builder)
+    compileOnly("org.projectlombok:lombok")
+    annotationProcessor("org.projectlombok:lombok")
+
+    // Spring Boot Test
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+}
+
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
