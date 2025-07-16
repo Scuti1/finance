@@ -11,4 +11,5 @@ import java.util.UUID;
 public interface AccountRepository extends JpaRepository<Account, UUID> {
     List<Account> findByUserId(UUID userId);
     List<Account> findByUserUsername(String username);
+    List<Account> findByUserEmail(String email);
 }

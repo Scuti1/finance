@@ -43,7 +43,7 @@ public class GlobalExceptionHandler {
         ErrorResponse errorResponse = ErrorResponse.of(
                 HttpStatus.UNAUTHORIZED.value(),
                 "Authentication Error",
-                "Invalid username or password",
+                "Нэвтрэх нэр эсвэл нууц үг буруу байна",
                 request.getRequestURI()
         );
 
