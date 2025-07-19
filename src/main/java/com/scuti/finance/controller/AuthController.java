@@ -1,8 +1,6 @@
 package com.scuti.finance.controller;
 
-import com.scuti.finance.dto.JwtResponse;
-import com.scuti.finance.dto.LoginRequest;
-import com.scuti.finance.dto.RegisterRequest;
+import com.scuti.finance.dto.*;
 import com.scuti.finance.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -35,5 +33,32 @@ public class AuthController {
     public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
         JwtResponse jwtResponse = userService.authenticateUser(loginRequest);
         return ResponseEntity.ok(jwtResponse);
+    }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        userService.forgotPassword(request);
+
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "OTP has been sent to your email");
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/verify-otp")
+    public ResponseEntity<?> verifyOtp(@Valid @RequestBody VerifyOtpRequest request) {
+        boolean isValid = userService.verifyOtp(request);
+
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "OTP verified successfully");
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        userService.resetPassword(request);
+
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "Password reset successfully");
+        return ResponseEntity.ok(response);
     }
 }
